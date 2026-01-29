@@ -1,0 +1,15 @@
+{
+  "key": "end_bepaalDagverloop_m",
+  "name": "end_bepaalDagverloop_m",
+  "correlationParameters": [],
+  "payload": [
+    {
+      "name": "aggregateId",
+      "type": "string"
+    },
+    {
+      "name": "processInstanceId",
+      "type": "string"
+    }
+  ]
+}

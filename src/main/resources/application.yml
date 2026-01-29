@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: regeluitvoering-kris-reproductieproject
+
+logging:
+  level:
+    nl.ind.regeluitvoeringcatalogus: DEBUG
+    org.flowable.eventregistry: INFO
+
+server:
+  port: 9999
+  address: localhost

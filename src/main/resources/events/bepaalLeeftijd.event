@@ -1,0 +1,15 @@
+{
+  "key": "bepaalLeeftijd",
+  "name": "bepaalLeeftijd",
+  "correlationParameters": [],
+  "payload": [
+    {
+      "name": "aggregateId",
+      "type": "string"
+    },
+    {
+      "name": "processInstanceId",
+      "type": "string"
+    }
+  ]
+} 

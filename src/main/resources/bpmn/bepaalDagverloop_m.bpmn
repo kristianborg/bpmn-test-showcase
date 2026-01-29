@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:flowable="http://flowable.org/bpmn"
+                  exporterVersion="18.1.2"
+                  id="Definitions_1cs13h3"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+    <bpmn:process id="process_1" isExecutable="true" name="bepaalDagverloop_m">
+        <bpmn:startEvent id="mirror_id_1" name="start_bepaalDagverloop_m">
+            <bpmn:extensionElements>
+                <flowable:eventType>start_bepaalDagverloop_m</flowable:eventType>
+                <flowable:eventOutParameter source="leeftijd" sourceType="number" target="leeftijd"/>
+                <flowable:eventOutParameter source="aggregateId" sourceType="string" target="aggregateId"/>
+            </bpmn:extensionElements>
+            <bpmn:outgoing>flow1</bpmn:outgoing>
+        </bpmn:startEvent>
+        <bpmn:sequenceFlow id="flow2" sourceRef="mirror_id_1" targetRef="mirror_id_2"/>
+        <bpmn:intermediateThrowEvent flowable:async="true"
+                                     id="mirror_id_2"
+                                     name="startBepaalDagverloop_trigger_m">
+            <bpmn:extensionElements>
+                <flowable:executionListener delegateExpression="${eventExecutionListenerBean}" event="start">
+                    <flowable:field name="eventType" stringValue="startBepaalDagverloop_trigger"/>
+                    <flowable:field expression="${aggregateId}" name="aggregateId"/>
+                    <flowable:field expression="${execution.getProcessInstanceId()}"
+                                    name="processInstanceId"/>
+                </flowable:executionListener>
+            </bpmn:extensionElements>
+            <bpmn:incoming>flow1</bpmn:incoming>
+            <bpmn:outgoing>flow2</bpmn:outgoing>
+        </bpmn:intermediateThrowEvent>
+        <bpmn:sequenceFlow id="flow3" sourceRef="mirror_id_2" targetRef="mirror_id_3"/>
+        <bpmn:intermediateCatchEvent id="mirror_id_3" name="bepaalLeeftijd_m">
+            <bpmn:extensionElements>
+                <flowable:eventType>bepaalLeeftijd</flowable:eventType>
+            </bpmn:extensionElements>
+            <bpmn:incoming>flow2</bpmn:incoming>
+            <bpmn:outgoing>flow3</bpmn:outgoing>
+        </bpmn:intermediateCatchEvent>
+        <bpmn:sequenceFlow id="flow4" sourceRef="mirror_id_3" targetRef="mirror_id_4"/>
+        <bpmn:intermediateThrowEvent flowable:async="true"
+                                     id="mirror_id_4"
+                                     name="bepaalLeeftijd_trigger_m">
+            <bpmn:extensionElements>
+                <flowable:executionListener delegateExpression="${eventExecutionListenerBean}" event="start">
+                    <flowable:field name="eventType" stringValue="bepaalLeeftijd_trigger"/>
+                    <flowable:field expression="${aggregateId}" name="aggregateId"/>
+                    <flowable:field expression="${execution.getProcessInstanceId()}"
+                                    name="processInstanceId"/>
+                    <flowable:field expression="${leeftijd}" name="leeftijd"/>
+                </flowable:executionListener>
+            </bpmn:extensionElements>
+            <bpmn:incoming>flow3</bpmn:incoming>
+            <bpmn:outgoing>flow4</bpmn:outgoing>
+        </bpmn:intermediateThrowEvent>
+        <bpmn:sequenceFlow id="flow5" sourceRef="mirror_id_4" targetRef="mirror_id_5"/>
+        <bpmn:intermediateCatchEvent id="mirror_id_5" name="school_m">
+            <bpmn:extensionElements>
+                <flowable:eventType>school</flowable:eventType>
+            </bpmn:extensionElements>
+            <bpmn:incoming>flow4</bpmn:incoming>
+            <bpmn:outgoing>flow5</bpmn:outgoing>
+        </bpmn:intermediateCatchEvent>
+        <bpmn:sequenceFlow id="flow6" sourceRef="mirror_id_5" targetRef="mirror_id_6"/>
+        <bpmn:endEvent flowable:async="true"
+                       id="mirror_id_6"
+                       name="end_bepaalDagverloop_m">
+            <bpmn:extensionElements>
+                <flowable:executionListener delegateExpression="${eventExecutionListenerBean}" event="start">
+                    <flowable:field name="eventType" stringValue="end_bepaalDagverloop_m"/>
+                    <flowable:field expression="${aggregateId}" name="aggregateId"/>
+                    <flowable:field expression="${execution.getProcessInstanceId()}"
+                                    name="processInstanceId"/>
+                </flowable:executionListener>
+            </bpmn:extensionElements>
+            <bpmn:incoming>flow6</bpmn:incoming>
+        </bpmn:endEvent>
+    </bpmn:process>
+</bpmn:definitions>

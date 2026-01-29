@@ -1,0 +1,15 @@
+{
+  "key": "school",
+  "name": "school",
+  "correlationParameters": [],
+  "payload": [
+    {
+      "name": "aggregateId",
+      "type": "string"
+    },
+    {
+      "name": "processInstanceId",
+      "type": "string"
+    }
+  ]
+}

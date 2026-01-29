@@ -1,0 +1,11 @@
+{
+  "key": "startBepaalDagverloop_trigger",
+  "name": "startBepaalDagverloop_trigger",
+  "correlationParameters": [
+    {
+      "name": "aggregateId",
+      "type": "string"
+    }
+  ],
+  "payload": []
+}

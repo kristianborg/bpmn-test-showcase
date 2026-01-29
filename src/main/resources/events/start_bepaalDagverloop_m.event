@@ -1,0 +1,16 @@
+{
+  "key": "start_bepaalDagverloop_m",
+  "name": "start_bepaalDagverloop_m",
+  "correlationParameters": [
+    {
+      "name": "aggregateId",
+      "type": "string"
+    }
+  ],
+  "payload": [
+    {
+      "name": "leeftijd",
+      "type": "number"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:flowable="http://flowable.org/bpmn"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  exporter="bpmn-js (https://demo.bpmn.io)"
+                  exporterVersion="18.0.0"
+                  id="bepaalDagverloop_id"
+                  targetNamespace="http://bpmn.io/schema/bpmn">
+    <bpmn:process id="bepaalDagverloop" isExecutable="true" name="bepaalDagverloop">
+        <bpmn:startEvent id="startBepaalDagverloop" name="startBepaalDagverloop">
+            <bpmn:extensionElements>
+                <flowable:eventType>startBepaalDagverloop_trigger</flowable:eventType>
+                <flowable:eventOutParameter source="aggregateId" sourceType="string" target="aggregateId"/>
+            </bpmn:extensionElements>
+            <bpmn:outgoing>flow_1</bpmn:outgoing>
+        </bpmn:startEvent>
+        <bpmn:serviceTask flowable:async="true"
+                          flowable:triggerable="true"
+                          flowable:type="send-event"
+                          id="bepaalLeeftijd"
+                          name="bepaalLeeftijd">
+            <bpmn:extensionElements>
+                <flowable:eventType>bepaalLeeftijd</flowable:eventType>
+                <flowable:systemChannel/>
+                <flowable:eventInParameter sourceExpression="${aggregateId}"
+                                           target="aggregateId"
+                                           targetType="string"/>
+                <flowable:eventInParameter sourceExpression="${execution.getProcessInstanceId()}"
+                                           target="processInstanceId"
+                                           targetType="string"/>
+                <flowable:eventInParameter sourceExpression="task" target="taskType" targetType="string"/>
+                <flowable:eventInParameter sourceExpression="bepaalLeeftijd"
+                                           target="taskName"
+                                           targetType="string"/>
+                <flowable:triggerEventType>bepaalLeeftijd_trigger</flowable:triggerEventType>
+                <flowable:triggerEventCorrelationParameter name="aggregateId" value="${aggregateId}"/>
+                <flowable:eventOutParameter source="leeftijd" sourceType="number" target="leeftijd"/>
+            </bpmn:extensionElements>
+        </bpmn:serviceTask>
+        <bpmn:exclusiveGateway id="gateway_1">
+            <bpmn:incoming>flow_2</bpmn:incoming>
+            <bpmn:outgoing>flow_3</bpmn:outgoing>
+            <bpmn:outgoing>flow_4</bpmn:outgoing>
+        </bpmn:exclusiveGateway>
+        <bpmn:endEvent flowable:async="true" id="school" name="school">
+            <bpmn:extensionElements>
+                <flowable:executionListener delegateExpression="${eventExecutionListenerBean}" event="start">
+                    <flowable:field name="eventType" stringValue="school"/>
+                    <flowable:field expression="${aggregateId}" name="aggregateId"/>
+                    <flowable:field expression="${execution.getProcessInstanceId()}"
+                                    name="processInstanceId"/>
+                </flowable:executionListener>
+            </bpmn:extensionElements>
+            <bpmn:incoming>flow_3</bpmn:incoming>
+        </bpmn:endEvent>
+        <bpmn:endEvent flowable:async="true" id="werk" name="werk">
+            <bpmn:extensionElements>
+                <flowable:executionListener delegateExpression="${eventExecutionListenerBean}" event="start">
+                    <flowable:field name="eventType" stringValue="werk"/>
+                    <flowable:field expression="${aggregateId}" name="aggregateId"/>
+                    <flowable:field expression="${execution.getProcessInstanceId()}"
+                                    name="processInstanceId"/>
+                </flowable:executionListener>
+            </bpmn:extensionElements>
+            <bpmn:incoming>flow_4</bpmn:incoming>
+        </bpmn:endEvent>
+        <bpmn:sequenceFlow id="flow_1"
+                           sourceRef="startBepaalDagverloop"
+                           targetRef="bepaalLeeftijd"/>
+        <bpmn:sequenceFlow id="flow_2" sourceRef="bepaalLeeftijd" targetRef="gateway_1"/>
+        <bpmn:sequenceFlow id="flow_3"
+                           name="leeftijd &lt; 18"
+                           sourceRef="gateway_1"
+                           targetRef="school">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${leeftijd &lt; 18}</bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+        <bpmn:sequenceFlow id="flow_4"
+                           name="leeftijd &gt;= 18"
+                           sourceRef="gateway_1"
+                           targetRef="werk">
+            <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${leeftijd &gt;= 18}</bpmn:conditionExpression>
+        </bpmn:sequenceFlow>
+    </bpmn:process>
+</bpmn:definitions>

@@ -1,0 +1,10 @@
+# Intellij
+.idea/
+*.iml
+*.iws
+
+# maven
+target/
+
+# temp files
+.DS_Store

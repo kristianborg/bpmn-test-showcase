@@ -1,0 +1,15 @@
+{
+  "key": "werk",
+  "name": "werk",
+  "correlationParameters": [],
+  "payload": [
+    {
+      "name": "aggregateId",
+      "type": "string"
+    },
+    {
+      "name": "processInstanceId",
+      "type": "string"
+    }
+  ]
+}

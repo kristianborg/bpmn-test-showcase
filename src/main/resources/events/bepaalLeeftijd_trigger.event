@@ -1,0 +1,16 @@
+{
+  "key": "bepaalLeeftijd_trigger",
+  "name": "bepaalLeeftijd_trigger",
+  "correlationParameters": [
+    {
+      "name": "aggregateId",
+      "type": "string"
+    }
+  ],
+  "payload": [
+    {
+      "name": "leeftijd",
+      "type": "number"
+    }
+  ]
+}
